@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Elif ❤️ Enes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Segoe UI,sans-serif;
+    overflow:hidden;
+    color:white;
+}
+.card{
+    background:rgba(255,255,255,0.08);
+    padding:30px 25px;
+    border-radius:20px;
+    backdrop-filter:blur(8px);
+    max-width:320px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(255,0,100,.3);
+    z-index:2;
+}
+.photo{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid rgba(255,255,255,.6);
+    margin-bottom:15px;
+}
+h1{font-size:26px;margin-bottom:10px;}
+p{font-size:18px;line-height:1.5;}
+.signature{margin-top:20px;font-size:16px;opacity:.8;}
+.heart{
+    position:absolute;
+    width:15px;height:15px;
+    background:red;
+    transform:rotate(45deg);
+    animation:float 6s linear infinite;
+}
+.heart::before,.heart::after{
+    content:'';position:absolute;
+    width:15px;height:15px;
+    background:red;border-radius:50%;
+}
+.heart::before{top:-7px;}
+.heart::after{left:-7px;}
+@keyframes float{
+    0%{bottom:-10%;opacity:0;transform:rotate(45deg) scale(.6);}
+    50%{opacity:1;}
+    100%{bottom:110%;opacity:0;transform:rotate(45deg) scale(1);}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <!-- FOTO ADINI BURAYA YAZ -->
+    <img src="foto.jpg" class="photo">
+
+    <h1>Elif ❤️ Enes</h1>
+    <p>
+        Bu dünyada milyonlarca insan var<br>
+        ama kalbim sadece seni seçti.<br>
+        İyi ki benimsin 💖
+    </p>
+    <div class="signature">— Enes</div>
+</div>
+
+<script>
+function createHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+}
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
